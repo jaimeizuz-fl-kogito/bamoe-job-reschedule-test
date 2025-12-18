@@ -13,18 +13,8 @@ public class DummyServiceTask {
     Logger logger = Logger.getLogger(DummyServiceTask.class);
     private Map<String, Integer> executionCount = new HashMap<String, Integer>();
 
-    public void dummyExecutionByProcessInstanceId(String processInstanceId) {
-        executionCount.put(
-            processInstanceId,
-            executionCount.getOrDefault(processInstanceId, 0) + 1);
-
-        logger.info("Local execution counter for processInstanceId  [" + processInstanceId + "] = " + executionCount.get(processInstanceId));
-
-        if(executionCount.get(processInstanceId) < 3) {
-            throw new RuntimeException("SORRY, REPEAT PLEASE");
-        } else {
-            logger.info("Service Task completed correctly");
-            executionCount.remove(processInstanceId);
-        }
+    public String execute(String name) {
+        logger.info("Hello, " + name);
+        return name + " was greeted";
     }    
 }

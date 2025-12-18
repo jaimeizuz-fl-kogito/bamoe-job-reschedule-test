@@ -1,7 +1,7 @@
 # Issue: Rescheduling a failed job doesn't reexecute the underlying node instance
 ## Description
-The ```"HelloWorld"``` BPMN workflow contains a Service Task, ```"Dummy Service Task"```, which is marked with isAsync=true. The Service Task executes the Java method ```org.bamoe.test.DummyServiceTask.dummyExecutionByProcessInstanceId```, which throws an exception the first two times it's executed
-(see code in ```org.bamoe.test.DummyServiceTask.dummyExecutionByProcessInstanceId```).
+The ```"HelloWorld"``` BPMN workflow contains a Service Task, ```"Service task that fails"```, which is marked with isAsync=true. The Service Task executes the Java method ```org.bamoe.test.RetriableServiceTask.dummyExecutionByProcessInstanceId```, which throws an exception the first two times it's executed
+(see code in ```org.bamoe.test.RetriableServiceTask.dummyExecutionByProcessInstanceId```).
 
 By default, the property ```kogito.jobs-service.maxNumberOfRetries``` is set to ```1```, so the Service Task will execute twice and will finally throw an exception. Thus, only a manual reschedule will make it complete correctly.
 
@@ -10,7 +10,7 @@ By default, the property ```kogito.jobs-service.maxNumberOfRetries``` is set to 
    
 2. Start a new process instance and save the Id from the response body:
 ```
-curl --location 'http://localhost:8080/HelloWorld' \
+curl --location 'http://localhost:8080/RetriableServiceTask' \
 --header 'Accept: application/json' \
 --header 'Content-Type: application/json' \
 --data-raw '{}'

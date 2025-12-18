@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<bpmn2:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn2="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:bpsim="http://www.bpsim.org/schemas/1.0" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" id="_e8CGIaIyED6JAu8C_VhGRA" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL BPMN20.xsd http://www.jboss.org/drools drools.xsd http://www.bpsim.org/schemas/1.0 bpsim.xsd http://www.omg.org/spec/DD/20100524/DC DC.xsd http://www.omg.org/spec/DD/20100524/DI DI.xsd " exporter="jBPM Process Modeler" exporterVersion="2.0" targetNamespace="http://www.omg.org/bpmn20">
+  <bpmn2:itemDefinition id="_nameItem" structureRef="String" />
+  <bpmn2:itemDefinition id="_userTaskGroupIdsItem" structureRef="String" />
+  <bpmn2:itemDefinition id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_InMessageType" structureRef="" />
+  <bpmn2:itemDefinition id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_OutMessageType" structureRef="" />
+  <bpmn2:itemDefinition id="__5E115E1B-9B42-40CB-A924-3F75A568B0F0_nameInputXItem" structureRef="String" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_SkippableInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_PriorityInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_CommentInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_DescriptionInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_CreatedByInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_TaskNameInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_GroupIdInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_ContentInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_NotStartedReassignInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_NotCompletedReassignInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_NotStartedNotifyInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_NotCompletedNotifyInputXItem" structureRef="Object" />
+  <bpmn2:itemDefinition id="__00CD32D2-025E-4508-957E-6E9159C08DC3_nameOutputXItem" structureRef="String" />
+  <bpmn2:itemDefinition id="_1A29919E-9AD5-4998-B7F9-8656CDF82CE9" structureRef="org.bamoe.test.events.SignalOutput" />
+  <bpmn2:message id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_InMessage" itemRef="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_InMessageType" />
+  <bpmn2:message id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_OutMessage" itemRef="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_OutMessageType" />
+  <bpmn2:signal id="_DA8BE809-A042-4A96-B080-968C4EB23257" structureRef="testSignalType" name="testSignal" />
+  <bpmn2:interface id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_ServiceInterface" name="org.bamoe.test.RetriableServiceTask" implementationRef="org.bamoe.test.RetriableServiceTask">
+    <bpmn2:operation id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_ServiceOperation" name="dummyExecutionByProcessInstanceId" implementationRef="dummyExecutionByProcessInstanceId">
+      <bpmn2:inMessageRef>_5E115E1B-9B42-40CB-A924-3F75A568B0F0_InMessage</bpmn2:inMessageRef>
+      <bpmn2:outMessageRef>_5E115E1B-9B42-40CB-A924-3F75A568B0F0_OutMessage</bpmn2:outMessageRef>
+    </bpmn2:operation>
+  </bpmn2:interface>
+  <bpmn2:collaboration id="_B314BA39-D4A2-42F7-B944-26BC4B546960" name="Default Collaboration">
+    <bpmn2:participant id="_BF2AD4AA-F258-4A07-AB22-1000C4B5820C" name="Pool Participant" processRef="HelloWorld" />
+  </bpmn2:collaboration>
+  <bpmn2:process id="RetryableServiceTask" drools:packageName="org.jaime.bamoe.test" drools:version="1.0" drools:adHoc="false" name="RetryableServiceTask" isExecutable="true" processType="Public">
+    <bpmn2:property id="name" itemSubjectRef="_nameItem" name="pid">
+      <bpmn2:extensionElements>
+        <drools:metaData name="customTags">
+          <drools:metaValue>internal</drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+    </bpmn2:property>
+    <bpmn2:laneSet id="_D528CEA4-02DD-4ADD-BB92-FC4EF4FE961D" />
+    <bpmn2:startEvent id="_893B4DF3-5B7B-42F2-B617-A20913AAD1D8" name="Hello process started">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue>Hello process started</drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:outgoing>_F43B757D-2592-4666-820E-592103F9F36F</bpmn2:outgoing>
+      <bpmn2:outgoing>_9CA6DA18-48D8-431F-987D-59E5C48BD30C</bpmn2:outgoing>
+      <bpmn2:outgoing>_BB72CA57-D25E-4E34-A974-4A4044ABBABF</bpmn2:outgoing>
+      <bpmn2:outgoing>_FCC85861-E846-4423-AC2B-BD8E97BCD1DB</bpmn2:outgoing>
+      <bpmn2:outgoing>_7EACF306-3A8A-41F6-A487-150617B3E8D2</bpmn2:outgoing>
+    </bpmn2:startEvent>
+    <bpmn2:endEvent id="_27D277A4-4D94-4684-AB55-FA662041A14E" name="Hello process completed">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue>Hello process completed</drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_93606152-B4B8-4E0A-B22E-03D076476232</bpmn2:incoming>
+      <bpmn2:incoming>_3845D685-6314-428C-8621-CEBD24851D5B</bpmn2:incoming>
+      <bpmn2:incoming>_02DDC036-452E-41E9-A63F-C32EABA8D4A9</bpmn2:incoming>
+      <bpmn2:incoming>_95EBB9A3-F1E7-424E-97C1-98F2CD991725</bpmn2:incoming>
+    </bpmn2:endEvent>
+    <bpmn2:scriptTask id="_86316188-D40F-48A9-B1E2-B833FD6EC134" name="Save Process Instance Id">
+      <bpmn2:incoming>_7EACF306-3A8A-41F6-A487-150617B3E8D2</bpmn2:incoming>
+      <bpmn2:outgoing>_4AB2BBCF-CEC2-44B5-B8CC-788A10EE90C8</bpmn2:outgoing>
+      <bpmn2:ioSpecification id="_537D870C-5F85-47FC-A2C7-E26F304DE065">
+        <bpmn2:inputSet id="_EDCD8F0C-89EA-4E52-9E1F-7C158C0E6AC9">
+        </bpmn2:inputSet>
+        <bpmn2:outputSet id="_076A3980-A92D-40B3-8D2C-6490B4DD0CC9">
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:script>kcontext.setVariable(&quot;pid&quot;, kcontext.getProcessInstance().getId());</bpmn2:script>
+    </bpmn2:scriptTask>
+    <bpmn2:serviceTask id="_5E115E1B-9B42-40CB-A924-3F75A568B0F0" drools:serviceimplementation="Java" drools:serviceinterface="org.bamoe.test.RetriableServiceTask" drools:serviceoperation="dummyExecutionByProcessInstanceId" name="Service task that fails" implementation="Java" operationRef="_5E115E1B-9B42-40CB-A924-3F75A568B0F0_ServiceOperation">
+      <bpmn2:extensionElements>
+        <drools:metaData name="elementname">
+          <drools:metaValue>Say hello</drools:metaValue>
+        </drools:metaData>
+        <drools:metaData name="customAsync">
+          <drools:metaValue>true</drools:metaValue>
+        </drools:metaData>
+      </bpmn2:extensionElements>
+      <bpmn2:incoming>_1EDC4A9C-FACF-4418-B42C-168D8FF0EFD8</bpmn2:incoming>
+      <bpmn2:incoming>_746BB11C-9358-4E3D-B9D4-4F50009E101F</bpmn2:incoming>
+      <bpmn2:incoming>_4AB2BBCF-CEC2-44B5-B8CC-788A10EE90C8</bpmn2:incoming>
+      <bpmn2:outgoing>_93606152-B4B8-4E0A-B22E-03D076476232</bpmn2:outgoing>
+      <bpmn2:outgoing>_257FC8EC-48B5-43B3-9C31-BE6F7A8B682E</bpmn2:outgoing>
+      <bpmn2:outgoing>_95EBB9A3-F1E7-424E-97C1-98F2CD991725</bpmn2:outgoing>
+      <bpmn2:ioSpecification id="_C8BB1E01-3665-445C-BD19-263B26EABE50">
+        <bpmn2:dataInput id="_736CEC82-3FAE-47AC-88C9-94A834E552DA" name="pid" drools:dtype="String" itemSubjectRef="__00CD32D2-025E-4508-957E-6E9159C08DC3_nameOutputXItem" />
+        <bpmn2:inputSet id="_87E51BE2-4C45-4320-91A4-0A5F14ADD36D">
+          <bpmn2:dataInputRefs>_736CEC82-3FAE-47AC-88C9-94A834E552DA</bpmn2:dataInputRefs>
+        </bpmn2:inputSet>
+        <bpmn2:outputSet id="_C050F087-B6EE-45FA-B4C8-A4EAF43040B9">
+        </bpmn2:outputSet>
+      </bpmn2:ioSpecification>
+      <bpmn2:dataInputAssociation id="_60A677D6-385C-4F39-ACF6-CA545F7DCC91">
+        <bpmn2:sourceRef>name</bpmn2:sourceRef>
+        <bpmn2:targetRef>_736CEC82-3FAE-47AC-88C9-94A834E552DA</bpmn2:targetRef>
+      </bpmn2:dataInputAssociation>
+    </bpmn2:serviceTask>
+    <bpmn2:sequenceFlow id="_95EBB9A3-F1E7-424E-97C1-98F2CD991725" sourceRef="_5E115E1B-9B42-40CB-A924-3F75A568B0F0" targetRef="_27D277A4-4D94-4684-AB55-FA662041A14E" />
+    <bpmn2:sequenceFlow id="_7EACF306-3A8A-41F6-A487-150617B3E8D2" sourceRef="_893B4DF3-5B7B-42F2-B617-A20913AAD1D8" targetRef="_86316188-D40F-48A9-B1E2-B833FD6EC134" />
+    <bpmn2:sequenceFlow id="_4AB2BBCF-CEC2-44B5-B8CC-788A10EE90C8" sourceRef="_86316188-D40F-48A9-B1E2-B833FD6EC134" targetRef="_5E115E1B-9B42-40CB-A924-3F75A568B0F0" />
+  </bpmn2:process>
+  <bpmndi:BPMNDiagram id="_67324787-1067-4CAA-B911-A59E5984323D">
+    <bpmndi:BPMNPlane bpmnElement="HelloWorld" id="_919E856A-EA7C-4BBD-A133-1DC752393CBB">
+      <bpmndi:BPMNShape id="shape__893B4DF3-5B7B-42F2-B617-A20913AAD1D8" bpmnElement="_893B4DF3-5B7B-42F2-B617-A20913AAD1D8">
+        <dc:Bounds height="56" width="56" x="20" y="400" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__27D277A4-4D94-4684-AB55-FA662041A14E" bpmnElement="_27D277A4-4D94-4684-AB55-FA662041A14E">
+        <dc:Bounds height="56" width="56" x="660" y="400" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shape__5E115E1B-9B42-40CB-A924-3F75A568B0F0" bpmnElement="_5E115E1B-9B42-40CB-A924-3F75A568B0F0">
+        <dc:Bounds height="102" width="154" x="440" y="380" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_58A68178-DDF1-49A6-9D83-ACEDA239EB88" bpmnElement="_86316188-D40F-48A9-B1E2-B833FD6EC134">
+        <dc:Bounds x="160" y="380" width="180" height="100" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="_7392A359-B7E7-432B-A84F-664A6FE423F5-AUTO-TARGET" bpmnElement="_F644706B-A01F-47C5-9638-A9BF4666474D" sourceElement="shape__893B4DF3-5B7B-42F2-B617-A20913AAD1D8" targetElement="_12C9DD54-327D-4ED2-82D9-B45EB41C473A">
+        <di:waypoint x="48" y="428" />
+        <di:waypoint x="210" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="_81C698E9-1809-46C0-9674-D9562F820DFC-AUTO-TARGET" bpmnElement="_766D35A7-97EF-4C4F-98D5-77599F0823D9" sourceElement="_40F05FFB-8CE0-4B89-8438-7944582A6744" targetElement="_C6BF932C-A268-49BF-8682-4D7CAFDEBEDA">
+        <di:waypoint x="217" y="431" />
+        <di:waypoint x="410" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="_39A615A7-9092-4003-9744-ACFB72B78D56" bpmnElement="_95EBB9A3-F1E7-424E-97C1-98F2CD991725" sourceElement="shape__5E115E1B-9B42-40CB-A924-3F75A568B0F0" targetElement="shape__27D277A4-4D94-4684-AB55-FA662041A14E">
+        <di:waypoint x="517" y="431" />
+        <di:waypoint x="688" y="428" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="_5C6C935A-09FE-405D-B9E8-0F721A5BD377-AUTO-TARGET" bpmnElement="_84C39860-42F4-4FA3-9832-BE6C2A38DC96" sourceElement="shape__893B4DF3-5B7B-42F2-B617-A20913AAD1D8" targetElement="_58A68178-DDF1-49A6-9D83-ACEDA239EB88">
+        <di:waypoint x="48" y="428" />
+        <di:waypoint x="190" y="530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="_41C3D4BE-EE5B-4821-82B3-D670F1DBF8D6-AUTO-SOURCE-AUTO-TARGET" bpmnElement="_7EACF306-3A8A-41F6-A487-150617B3E8D2" sourceElement="shape__893B4DF3-5B7B-42F2-B617-A20913AAD1D8" targetElement="_58A68178-DDF1-49A6-9D83-ACEDA239EB88">
+        <di:waypoint x="48" y="428" />
+        <di:waypoint x="250" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="_F41A771E-FC7B-4F77-B375-62CF8FB3248D" bpmnElement="_4AB2BBCF-CEC2-44B5-B8CC-788A10EE90C8" sourceElement="_58A68178-DDF1-49A6-9D83-ACEDA239EB88" targetElement="shape__5E115E1B-9B42-40CB-A924-3F75A568B0F0">
+        <di:waypoint x="250" y="430" />
+        <di:waypoint x="440" y="431" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+  <bpmn2:relationship type="BPSimData">
+    <bpmn2:extensionElements>
+      <bpsim:BPSimData>
+        <bpsim:Scenario id="default" name="Simulationscenario">
+          <bpsim:ScenarioParameters />
+          <bpsim:ElementParameters elementRef="_893B4DF3-5B7B-42F2-B617-A20913AAD1D8">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0" />
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="_5E115E1B-9B42-40CB-A924-3F75A568B0F0">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0" />
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0" />
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0" />
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0" />
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+          <bpsim:ElementParameters elementRef="_00CD32D2-025E-4508-957E-6E9159C08DC3">
+            <bpsim:TimeParameters>
+              <bpsim:ProcessingTime>
+                <bpsim:NormalDistribution mean="0" standardDeviation="0" />
+              </bpsim:ProcessingTime>
+            </bpsim:TimeParameters>
+            <bpsim:ResourceParameters>
+              <bpsim:Availability>
+                <bpsim:FloatingParameter value="0" />
+              </bpsim:Availability>
+              <bpsim:Quantity>
+                <bpsim:FloatingParameter value="0" />
+              </bpsim:Quantity>
+            </bpsim:ResourceParameters>
+            <bpsim:CostParameters>
+              <bpsim:UnitCost>
+                <bpsim:FloatingParameter value="0" />
+              </bpsim:UnitCost>
+            </bpsim:CostParameters>
+          </bpsim:ElementParameters>
+        </bpsim:Scenario>
+      </bpsim:BPSimData>
+    </bpmn2:extensionElements>
+    <bpmn2:source>_e8CGIaIyED6JAu8C_VhGRA</bpmn2:source>
+    <bpmn2:target>_e8CGIaIyED6JAu8C_VhGRA</bpmn2:target>
+  </bpmn2:relationship>
+</bpmn2:definitions>

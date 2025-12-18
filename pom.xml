@@ -25,12 +25,12 @@
         <!-- Quarkus Platform Properties -->
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus</quarkus.platform.group-id>
-        <quarkus.platform.version>3.20.3</quarkus.platform.version>
+        <quarkus.platform.version>3.20.4</quarkus.platform.version>
 
         <!-- BAMOE BOM Properties -->
         <bamoe.bom.group-id>com.ibm.bamoe</bamoe.bom.group-id>
         <bamoe.bom.artifact-id>bamoe-bom</bamoe.bom.artifact-id>
-        <bamoe.version>9.3.0-ibm-0007</bamoe.version>
+        <bamoe.version>9.3.1-ibm-0006</bamoe.version>
         <bamoe.techpreview.bom.artifact-id>bamoe-techpreview-bom</bamoe.techpreview.bom.artifact-id>
 
         <!-- Devmode dependencies dependencies -->
@@ -249,10 +249,6 @@
                 <dependency>
                     <groupId>com.ibm.bamoe</groupId>
                     <artifactId>bamoe-quarkus-devui</artifactId>
-                </dependency>
-                <dependency>
-                    <groupId>io.quarkiverse.embedded.postgresql</groupId>
-                    <artifactId>quarkus-embedded-postgresql</artifactId>
                 </dependency>
             </dependencies>
         </profile>
